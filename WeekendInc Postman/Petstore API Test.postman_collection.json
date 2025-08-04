@@ -1,0 +1,206 @@
+{
+	"info": {
+		"_postman_id": "3500639f-3fa3-4bf1-adc1-674b8ac925e6",
+		"name": "Petstore API Test",
+		"description": "Collection to test Create, Get, and Update User API on Swagger Petstore.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13884043"
+	},
+	"item": [
+		{
+			"name": "Create User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response time is under 800ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(800);",
+							"});",
+							"",
+							"pm.test(\"User created - message ID is correct\", function () {",
+							"    const jsonData = pm.response.json();",
+							"    pm.expect(jsonData.message).to.eql(\"1001\");",
+							"});",
+							"",
+							"pm.test(\"Response matches expected schema (AJV)\", function () {",
+							"    const schema = {",
+							"        type: \"object\",",
+							"        properties: {",
+							"            code: { type: \"integer\" },",
+							"            type: { type: \"string\" },",
+							"            message: { type: \"string\" }",
+							"        },",
+							"        required: [\"code\", \"type\", \"message\"]",
+							"    };",
+							"",
+							"    pm.expect(pm.response.json()).to.be.jsonSchema(schema);",
+							"});",
+							"",
+							"pm.environment.set(\"username\", \"likauser\");",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 1001,\n    \"username\": \"likauser\",\n    \"firstName\": \"Lika\",\n    \"lastName\": \"Ranti\",\n    \"email\": \"lika@example.com\",\n    \"password\": \"secret123\",\n    \"phone\": \"081234567890\",\n    \"userStatus\": 1\n}"
+				},
+				"url": {
+					"raw": "{{url}}/v2/user",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"v2",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response time is under 800ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(800);",
+							"});",
+							"",
+							"pm.test(\"Correct username in response\", function () {",
+							"    const res = pm.response.json();",
+							"    pm.expect(res.username).to.eql(\"likauser\");",
+							"});",
+							"",
+							"pm.test(\"Response matches user schema (AJV)\", function () {",
+							"    const schema = {",
+							"        type: \"object\",",
+							"        properties: {",
+							"            id: { type: \"integer\" },",
+							"            username: { type: \"string\" },",
+							"            firstName: { type: \"string\" },",
+							"            lastName: { type: \"string\" },",
+							"            email: { type: \"string\" },",
+							"            password: { type: \"string\" },",
+							"            phone: { type: \"string\" },",
+							"            userStatus: { type: \"integer\" }",
+							"        },",
+							"        required: [\"id\", \"username\", \"firstName\", \"lastName\", \"email\", \"password\", \"phone\", \"userStatus\"]",
+							"    };",
+							"",
+							"    pm.expect(pm.response.json()).to.be.jsonSchema(schema);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/v2/user/{{username}}",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"v2",
+						"user",
+						"{{username}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update User",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response time is under 800ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(800);",
+							"});",
+							"",
+							"pm.test(\"User updated - message is correct\", function () {",
+							"    const res = pm.response.json();",
+							"    pm.expect(res.message).to.eql(\"1001\");",
+							"});",
+							"",
+							"pm.test(\"Response schema is valid (AJV)\", function () {",
+							"    const schema = {",
+							"        type: \"object\",",
+							"        properties: {",
+							"            code: { type: \"integer\" },",
+							"            type: { type: \"string\" },",
+							"            message: { type: \"string\" }",
+							"        },",
+							"        required: [\"code\", \"type\", \"message\"]",
+							"    };",
+							"",
+							"    pm.expect(pm.response.json()).to.be.jsonSchema(schema);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": 1001,\n    \"username\": \"likauser\",\n    \"firstName\": \"Lika Updated\",\n    \"lastName\": \"Ranti Updated\",\n    \"email\": \"lika.updated@example.com\",\n    \"password\": \"newpass456\",\n    \"phone\": \"089876543210\",\n    \"userStatus\": 1\n}"
+				},
+				"url": {
+					"raw": "{{url}}/v2/user/{{username}}",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"v2",
+						"user",
+						"{{username}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
